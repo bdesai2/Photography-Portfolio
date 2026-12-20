@@ -25,10 +25,19 @@ function env(name) {
 
 const sha = (algorithm, text) => crypto.createHash(algorithm).update(text).digest();
 
+// The page URL-encodes the passphrase because HTTP headers only carry ASCII safely.
+function decode(value) {
+  try {
+    return decodeURIComponent(String(value || ''));
+  } catch {
+    return '';
+  }
+}
+
 async function authorize(given) {
-  const expected = env('ADMIN_PASSPHRASE');
+  const expected = env('ADMIN_PASSPHRASE').trim();
   if (expected.length < 12) throw new HttpError(500, 'ADMIN_PASSPHRASE must be at least 12 characters');
-  if (!crypto.timingSafeEqual(sha('sha256', String(given || '')), sha('sha256', expected))) {
+  if (!crypto.timingSafeEqual(sha('sha256', decode(given).trim()), sha('sha256', expected))) {
     await new Promise((resolve) => setTimeout(resolve, 1000)); // slow down guessing
     throw new HttpError(401, 'Wrong passphrase');
   }

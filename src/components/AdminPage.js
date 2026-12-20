@@ -12,7 +12,7 @@ const button = 'w-full rounded-lg bg-white text-neutral-900 font-semibold py-3 d
 async function call(passphrase, action, payload = {}) {
   const res = await fetch(API, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-admin-passphrase': passphrase },
+    headers: { 'Content-Type': 'application/json', 'x-admin-passphrase': encodeURIComponent(passphrase) },
     body: JSON.stringify({ action, ...payload }),
   });
   const data = await res.json().catch(() => null);
