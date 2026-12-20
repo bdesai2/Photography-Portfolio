@@ -22,7 +22,7 @@ export default function AlbumsGrid({ albums, onOpenAlbum }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
           <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
             <h3 className="text-2xl font-light mb-2">{album.title}</h3>
-            <p className="text-sm opacity-80">{album.count} Photos</p>
+            <p className="text-sm opacity-80">{album.images.length} Photos</p>
           </div>
         </div>
       ))}

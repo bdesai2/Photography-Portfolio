@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import { Routes, Route, useNavigate, useLocation, useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Header from './components/Header';
@@ -16,6 +16,9 @@ import SEO from './components/SEO';
 import { organizationSchema, personSchema } from './lib/schemas';
 import { initGA, logPageView, trackAlbumOpen } from './components/GoogleAnalytics';
 import CookieConsent, { Cookies } from 'react-cookie-consent';
+
+// Loaded only when /admin is visited.
+const AdminPage = lazy(() => import('./components/AdminPage'));
 
 // PhotographyPortfolio: top-level page component that keeps application state
 // and orchestrates composed child components. Most UI is delegated to
@@ -253,6 +256,7 @@ const PhotographyPortfolio = () => {
             path="/book"
             element={<BookSession />}
           />
+          <Route path="/admin" element={<Suspense fallback={null}><AdminPage albums={albums} /></Suspense>} />
         </Routes>
       </main>
 

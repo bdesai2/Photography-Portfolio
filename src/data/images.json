@@ -70,13 +70,18 @@
       "id": 1,
       "title": "Portraits",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133439/DSC00427_plfbiu.jpg",
-      "count": 5,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133439/DSC00427_plfbiu.jpg",
           "description": "Focused concentration, dramatic lighting, classical dedication. A violinist works through his repertoire while the photographer works the shadows.",
           "tags": [
-            "musician","portrait","black and white","studio","dramatic","violin","classical"
+            "musician",
+            "portrait",
+            "black and white",
+            "studio",
+            "dramatic",
+            "violin",
+            "classical"
           ],
           "alt": "A bearded man wearing glasses and a light shirt plays violin against a black background in dramatic lighting.",
           "title": "Violin Practice Session"
@@ -85,7 +90,13 @@
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133438/DSC08240_jrw4t5.jpg",
           "description": "Teenage confidence meets Italian backdrop. A young woman stakes her claim on the perfect photo spot while water taxis glide past below.",
           "tags": [
-            "portrait","travel","candid","venice","midday","bridge","canal"
+            "portrait",
+            "travel",
+            "candid",
+            "venice",
+            "midday",
+            "bridge",
+            "canal"
           ],
           "alt": "A young woman in a blue outfit and sunglasses poses on a stone bridge balustrade with Venice's Grand Canal and historic buildings in the background.",
           "title": "Venice Bridge Pose"
@@ -94,7 +105,13 @@
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771403695/DSC06029_vkfmkm.jpg",
           "description": "Red tape, white masks, creative chaos. Someone turned a haunted house into a crime scene investigation.",
           "tags": [
-            "halloween costume","portrait","studio","indoor","dramatic","horror theme","party"
+            "halloween costume",
+            "portrait",
+            "studio",
+            "indoor",
+            "dramatic",
+            "horror theme",
+            "party"
           ],
           "alt": "Person in Halloween makeup and costume posed dramatically with white masks and red danger tape crossed around them.",
           "title": "Halloween Hazard Zone"
@@ -103,7 +120,13 @@
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133442/DSC00986_pxygpb.jpg",
           "description": "Stage lights, focused concentration, serious business. A young clarinetist performs against twinkling holiday lights like it's Carnegie Hall.",
           "tags": [
-            "child musician","portrait","stage lighting","performance venue","evening","clarinet","holiday lights"
+            "child musician",
+            "portrait",
+            "stage lighting",
+            "performance venue",
+            "evening",
+            "clarinet",
+            "holiday lights"
           ],
           "alt": "A young person in dark clothing plays clarinet on stage with string lights creating bokeh in the background.",
           "title": "Young Musician Performs"
@@ -112,7 +135,12 @@
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133043/DSC01339_dydo55.jpg",
           "description": "Warm evening light, suburban backdrop, unimpressed attitude. A small dog sits in grass looking distinctly underwhelmed by the photographer's enthusiasm.",
           "tags": [
-            "small dog","portrait","backlit","suburban","golden hour","grass"
+            "small dog",
+            "portrait",
+            "backlit",
+            "suburban",
+            "golden hour",
+            "grass"
           ],
           "alt": "A small fluffy dog with brown and white fur sits in grass during golden hour with a blurred suburban neighborhood in the background.",
           "title": "Golden Hour Skeptic"
@@ -138,7 +166,6 @@
       "id": 2,
       "title": "Landscapes",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133483/DSC06846_uhy8me.jpg",
-      "count": 9,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133483/DSC06846_uhy8me.jpg"
@@ -170,7 +197,6 @@
       "id": 3,
       "title": "Wildlife",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771135508/DSC09774_ek1yje.jpg",
-      "count": 9,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771135508/DSC09774_ek1yje.jpg"
@@ -196,7 +222,6 @@
       "id": 7,
       "title": "Food",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133514/DSC08526_sbltzt.jpg",
-      "count": 4,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133514/DSC08526_sbltzt.jpg"
@@ -216,7 +241,6 @@
       "id": 4,
       "title": "Urban",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771136279/DSC08751_ygd9gi.jpg",
-      "count": 6,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771136279/DSC08751_ygd9gi.jpg"
@@ -242,7 +266,6 @@
       "id": 5,
       "title": "Events",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771403428/DSC01937_eg5laa.jpg",
-      "count": 5,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771403428/DSC01937_eg5laa.jpg"
@@ -265,7 +288,6 @@
       "id": 6,
       "title": "Birds of the World",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771137677/DSC01307_hel2hg.jpg",
-      "count": 7,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771137677/DSC01307_hel2hg.jpg"
@@ -291,30 +313,9 @@
       ]
     },
     {
-      "id": 7,
-      "title": "Food",
-      "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133514/DSC08526_sbltzt.jpg",
-      "count": 4,
-      "images": [
-        {
-          "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133514/DSC08526_sbltzt.jpg"
-        },
-        {
-          "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771133058/20240718_161401_hqlxnf.jpg"
-        },
-        {
-          "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771405384/rvE6a9RDSyCprNV5Ij18Tw_yvnpj2.jpg"
-        },
-        {
-          "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771405333/20201122_163951_wx6qma.jpg"
-        }
-      ]
-    },
-    {
       "id": 8,
       "title": "Night Time",
       "thumbnail": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771405489/DSC02450_qirwbq.jpg",
-      "count": 6,
       "images": [
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1771405489/DSC02450_qirwbq.jpg"
