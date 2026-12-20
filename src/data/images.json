@@ -159,6 +159,36 @@
           ],
           "alt": "A black and white border collie sits in front of a blurred Christmas tree with colorful lights.",
           "title": "Holiday Portrait Patience"
+        },
+        {
+          "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1797737235/lcyuhce1kjijnfqnkhbl.jpg",
+          "title": "Grand Canyon at Sunset",
+          "description": "Hazy sun, long drop. The river does all the work down there.",
+          "tags": [
+            "canyon",
+            "landscape",
+            "backlit",
+            "grand canyon",
+            "hazy light",
+            "colorado river",
+            "arizona"
+          ],
+          "alt": "A wide canyon with layered red cliffs, a river winding through the bottom, and a hazy sun above."
+        },
+        {
+          "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1797737240/ug4ncwfbtgztsjiuqfxk.jpg",
+          "title": "Canyon Country",
+          "description": "Hazy midday, lots of rock. The river takes the long way around.",
+          "tags": [
+            "canyon",
+            "landscape",
+            "telephoto",
+            "canyonlands national park",
+            "midday",
+            "mesas",
+            "green river"
+          ],
+          "alt": "Wide view of red rock canyons and flat-topped mesas with a river winding through the distance."
         }
       ]
     },
