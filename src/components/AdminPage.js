@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import ManagePhotos from './ManagePhotos';
 
 const API = '/.netlify/functions/admin';
 const PASS_KEY = 'photofy_admin_pass';
@@ -70,6 +71,7 @@ export default function AdminPage({ albums }) {
   const album = albums.find((a) => String(a.id) === albumId);
   const [photos, setPhotos] = useState(loadDrafts); // uploaded, not yet published
   const [busy, setBusy] = useState('');
+  const [tab, setTab] = useState('add');
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -154,7 +156,7 @@ export default function AdminPage({ albums }) {
       <Helmet>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <h1 className="text-3xl font-light">Add photos</h1>
+      <h1 className="text-3xl font-light">Photo admin</h1>
 
       {!signedIn ? (
         <form onSubmit={signIn} className="space-y-4">
@@ -163,6 +165,16 @@ export default function AdminPage({ albums }) {
         </form>
       ) : (
         <>
+          <div className="flex gap-2">
+            {[['add', 'Add photos'], ['manage', 'Manage']].map(([key, label]) => (
+              <button key={key} aria-pressed={tab === key} disabled={!!busy} onClick={() => { setTab(key); setMessage(''); }} className={`flex-1 rounded-lg py-2 border border-neutral-700 ${tab === key ? 'bg-neutral-700' : ''}`}>{label}</button>
+            ))}
+          </div>
+
+          {tab === 'manage' ? (
+            <ManagePhotos api={(action, payload) => call(passphrase, action, payload)} />
+          ) : (
+          <>
           <label className="block">
             Album
             <select className={input} value={albumId} onChange={(e) => setAlbumId(e.target.value)}>
@@ -194,6 +206,8 @@ export default function AdminPage({ albums }) {
             <button className={button} disabled={!!busy || !album} onClick={publish}>
               {album ? `Publish ${photos.length} photo(s) to ${album.title}` : 'Choose an album to publish'}
             </button>
+          )}
+          </>
           )}
           <button className="text-sm text-neutral-400 underline" onClick={signOut}>Sign out</button>
         </>

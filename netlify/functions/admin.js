@@ -85,37 +85,94 @@ async function github(method, body) {
   return res.json();
 }
 
-// Appends the photos to one album and commits. Photos already there are skipped.
-async function publish(albumId, images) {
-  if (!Array.isArray(images) || images.length === 0 || images.length > 50) {
-    throw new HttpError(400, 'Send between 1 and 50 photos');
-  }
-  const cleaned = images.map(cleanImage);
+async function readData() {
+  const file = await github('GET');
+  return { sha: file.sha, data: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')) };
+}
 
+// Applies `change` to the latest images.json and commits it. `change` returns
+// the commit message and result, or no message when there is nothing to save.
+async function save(change) {
   for (let attempt = 1; ; attempt += 1) {
-    const file = await github('GET');
-    const data = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
-    const album = data.albums.find((a) => String(a.id) === String(albumId));
-    if (!album) throw new HttpError(400, 'Album not found');
-
-    const existing = new Set(album.images.map((i) => i.url));
-    const added = cleaned.filter((i) => !existing.has(i.url) && existing.add(i.url));
-    if (added.length === 0) return { added: 0, album: album.title };
-    album.images.push(...added);
-
+    const { sha: fileSha, data } = await readData();
+    const { message, result } = change(data);
+    if (!message) return { ...result, albums: data.albums };
     try {
       await github('PUT', {
-        message: `Add ${added.length} photo(s) to ${album.title}`,
+        message,
         content: Buffer.from(`${JSON.stringify(data, null, 2)}\n`).toString('base64'),
-        sha: file.sha,
+        sha: fileSha,
         branch: BRANCH,
       });
-      return { added: added.length, album: album.title };
+      return { ...result, albums: data.albums };
     } catch (err) {
       if (err.status !== 409 || attempt >= 2) throw err; // 409: file changed under us
     }
   }
 }
+
+function findAlbum(data, albumId) {
+  const album = data.albums.find((a) => String(a.id) === String(albumId));
+  if (!album) throw new HttpError(400, 'Album not found');
+  return album;
+}
+
+// Appends the photos to one album. Photos already there are skipped.
+function publish(albumId, images) {
+  if (!Array.isArray(images) || images.length === 0 || images.length > 50) {
+    throw new HttpError(400, 'Send between 1 and 50 photos');
+  }
+  const cleaned = images.map(cleanImage);
+  return save((data) => {
+    const album = findAlbum(data, albumId);
+    const existing = new Set(album.images.map((i) => i.url));
+    const added = cleaned.filter((i) => !existing.has(i.url) && existing.add(i.url));
+    album.images.push(...added);
+    return {
+      message: added.length && `Add ${added.length} photo(s) to ${album.title}`,
+      result: { added: added.length, album: album.title },
+    };
+  });
+}
+
+// Takes photos out of an album and returns them. An album is never left empty,
+// and its cover is replaced if the cover photo is one of those leaving.
+function take(album, urls) {
+  const wanted = new Set(Array.isArray(urls) ? urls : []);
+  const taken = album.images.filter((i) => wanted.has(i.url));
+  if (taken.length === 0 || taken.length !== wanted.size) {
+    throw new HttpError(409, 'Those photos have changed. Reload and try again.');
+  }
+  if (taken.length === album.images.length) throw new HttpError(400, 'An album needs at least one photo');
+  album.images = album.images.filter((i) => !wanted.has(i.url));
+  if (wanted.has(album.thumbnail)) album.thumbnail = album.images[0].url;
+  return taken;
+}
+
+// Removes photos from the site only. The files stay in Cloudinary.
+const remove = (albumId, urls) => save((data) => {
+  const album = findAlbum(data, albumId);
+  const count = take(album, urls).length;
+  return { message: `Remove ${count} photo(s) from ${album.title}`, result: { count } };
+});
+
+const move = (albumId, toId, urls) => save((data) => {
+  const from = findAlbum(data, albumId);
+  const to = findAlbum(data, toId);
+  if (from === to) throw new HttpError(400, 'Choose a different album');
+  const taken = take(from, urls);
+  const existing = new Set(to.images.map((i) => i.url));
+  to.images.push(...taken.filter((i) => !existing.has(i.url)));
+  return { message: `Move ${taken.length} photo(s) from ${from.title} to ${to.title}`, result: { count: taken.length } };
+});
+
+const setCover = (albumId, url) => save((data) => {
+  const album = findAlbum(data, albumId);
+  if (!album.images.some((i) => i.url === url)) throw new HttpError(409, 'That photo has changed. Reload and try again.');
+  if (album.thumbnail === url) return { result: {} };
+  album.thumbnail = url;
+  return { message: `Change the ${album.title} cover`, result: {} };
+});
 
 const reply = (statusCode, body) => ({
   statusCode,
@@ -142,6 +199,14 @@ exports.handler = async (event) => {
         return reply(200, await captionImage(checkUrl(body.url)));
       case 'publish':
         return reply(200, await publish(body.albumId, body.images));
+      case 'list':
+        return reply(200, { albums: (await readData()).data.albums });
+      case 'delete':
+        return reply(200, await remove(body.albumId, body.urls));
+      case 'move':
+        return reply(200, await move(body.albumId, body.toId, body.urls));
+      case 'cover':
+        return reply(200, await setCover(body.albumId, body.url));
       default:
         throw new HttpError(400, 'Unknown action');
     }
