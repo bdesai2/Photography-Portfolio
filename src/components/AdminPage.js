@@ -66,7 +66,8 @@ function loadDrafts() {
 export default function AdminPage({ albums }) {
   const [passphrase, setPassphrase] = useState(() => sessionStorage.getItem(PASS_KEY) || '');
   const [signedIn, setSignedIn] = useState(() => !!sessionStorage.getItem(PASS_KEY));
-  const [albumId, setAlbumId] = useState(String(albums[0]?.id ?? ''));
+  const [albumId, setAlbumId] = useState(''); // no default: must be chosen
+  const album = albums.find((a) => String(a.id) === albumId);
   const [photos, setPhotos] = useState(loadDrafts); // uploaded, not yet published
   const [busy, setBusy] = useState('');
   const [message, setMessage] = useState('');
@@ -165,6 +166,7 @@ export default function AdminPage({ albums }) {
           <label className="block">
             Album
             <select className={input} value={albumId} onChange={(e) => setAlbumId(e.target.value)}>
+              <option value="">Choose an album…</option>
               {albums.map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}
             </select>
           </label>
@@ -189,7 +191,9 @@ export default function AdminPage({ albums }) {
           ))}
 
           {photos.length > 0 && (
-            <button className={button} disabled={!!busy} onClick={publish}>Publish {photos.length} photo(s)</button>
+            <button className={button} disabled={!!busy || !album} onClick={publish}>
+              {album ? `Publish ${photos.length} photo(s) to ${album.title}` : 'Choose an album to publish'}
+            </button>
           )}
           <button className="text-sm text-neutral-400 underline" onClick={signOut}>Sign out</button>
         </>
