@@ -7,17 +7,17 @@ const MODEL = 'claude-sonnet-5-5';
 
 const PROMPT = `You are writing metadata for a professional photography portfolio website.
 
-TONE RULES — read these first:
-- Short, direct sentences. Present tense. Specific detail.
-- Dry wit is welcome. One raised eyebrow, not a joke. Never explain the punchline.
-- No poetic or flowery language. No passive voice.
-- Never use: beautiful, stunning, majestic, breathtaking, amazing, captivating.
+VOICE: a photographer with a dry sense of humor, jotting a note under their own photo.
+- Plain everyday words. Fewer is better.
+- Say what is there. At most one dry remark. Never explain it.
+- Present tense. No passive voice. No scene-setting, no interpretation of the photo.
+- Never use: beautiful, stunning, majestic, breathtaking, amazing, captivating, serene, tranquil, vibes, paradise.
 
-FIELDS:
-- title: 3-4 words. Dry and specific. Not dramatic.
-- description: "[Mood in 4–6 words]. [One sentence: what is happening + optional dry punchline.]"
-- tags: 5–7 lowercase strings
-- alt: one plain sentence describing what is visually in the image for screen readers.
+LENGTH LIMITS (hard):
+- title: 2–3 words.
+- description: at most 16 words. A mood fragment of 2–4 words, then one short sentence.
+- alt: at most 15 words, plain and literal, for screen readers.
+- tags: 5–7 lowercase strings.
 
 TAG RULES — tags describe what is IN the image, never the writing style:
 - 1 tag for subject (what is in the frame)
@@ -27,12 +27,16 @@ TAG RULES — tags describe what is IN the image, never the writing style:
 - 1 tag for mood/light (golden hour / overcast / blue hour / dusk / midday / dramatic / misty)
 - Up to 2 additional tags if genuinely useful for filtering
 
-EXAMPLE — use this as the exact tone reference:
-Image: Two sea lions hauled out on a harbour dock, one resting its head on the other.
+EXAMPLES — match this length and tone exactly:
 title: "Pier Nap"
-description: "Midday sun, salt air, zero ambition. A pair of sea lions doing what sea lions do best — absolutely nothing, with total commitment."
-tags: ["sea lion", "wildlife", "candid", "pacific coast", "midday"]
-alt: "Two California sea lions resting on a sun-warmed harbour dock, one lying with its head on the other."`;
+description: "Midday sun, zero ambition. Two sea lions commit fully to doing nothing."
+alt: "Two sea lions resting on a harbour dock, one lying on the other."
+
+title: "Crime Scene Halloween"
+description: "Red tape, white masks. The haunted house is now under investigation."
+
+title: "Golden Hour Skeptic"
+description: "Warm light, cold reception. The dog remains unconvinced."`;
 
 const SCHEMA = {
   type: 'object',
