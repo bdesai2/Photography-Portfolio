@@ -67,7 +67,14 @@ function cleanImage(image) {
     description: text(image.description),
     tags: (Array.isArray(image.tags) ? image.tags : []).map(text).filter(Boolean).slice(0, 15),
     alt: text(image.alt),
+    ...size(image),
   };
+}
+
+// Width and height let the page reserve the right space before a photo loads.
+function size({ width, height }) {
+  const ok = [width, height].every((n) => Number.isInteger(n) && n > 0 && n < 100000);
+  return ok ? { width, height } : {};
 }
 
 async function github(method, body) {
@@ -174,6 +181,15 @@ const setCover = (albumId, url) => save((data) => {
   return { message: `Change the ${album.title} cover`, result: {} };
 });
 
+const edit = (albumId, url, caption) => save((data) => {
+  const album = findAlbum(data, albumId);
+  const image = album.images.find((i) => i.url === url);
+  if (!image) throw new HttpError(409, 'That photo has changed. Reload and try again.');
+  const { title, description, tags, alt } = cleanImage({ ...caption, url });
+  Object.assign(image, { title, description, tags, alt });
+  return { message: `Edit a caption in ${album.title}`, result: {} };
+});
+
 const reply = (statusCode, body) => ({
   statusCode,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -205,6 +221,8 @@ exports.handler = async (event) => {
         return reply(200, await remove(body.albumId, body.urls));
       case 'move':
         return reply(200, await move(body.albumId, body.toId, body.urls));
+      case 'edit':
+        return reply(200, await edit(body.albumId, body.url, body.caption));
       case 'cover':
         return reply(200, await setCover(body.albumId, body.url));
       default:

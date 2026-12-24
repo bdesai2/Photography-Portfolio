@@ -224,7 +224,7 @@
         {
           "url": "https://res.cloudinary.com/du9uhtjxi/image/upload/v1797811473/mmxvwhbnzztgzbta0msg.jpg",
           "title": "Midnight sun through Seljalandsfoss",
-          "description": "Wet, golden, loud. The mjdnight sun highlights the Seljalandsfoss waterfall.",
+          "description": "Wet, golden, loud. The midnight sun highlights the Seljalandsfoss waterfall.",
           "tags": [
             "waterfall",
             "landscape",
@@ -409,7 +409,7 @@
             },
             {
               "Title": "Insider Information",
-              "Description": "• 🌸 Spring (Mar–May) & Fall (Sep–Nov) = sweet spot. Mild temps, manageable crowds, happy legs.\n• ☀️ Summer hits 100°F+ — great if you're training to become a lizard, not ideal otherwise.\n• ❄️ Winter brings snow-dusted red rock vistas that look absolutely cinematic — fewer crowds too.\n• Pro tip: book your timed entry permit WAY in advance. This place is not a secret."
+              "Description": "• 🌸 Spring (Mar–May) & Fall (Sep–Nov) = sweet spot. Mild temps, manageable crowds, happy legs.\n• ☀️ Summer hits 100°F+ — great if you're training to become a lizard, not ideal otherwise.\n• ❄️ Winter brings snow-dusted red rock vistas that look absolutely cinematic — fewer crowds too.\n• Pro tip: check nps.gov before you go. Timed entry was dropped for 2026, and the park hasn't said if it will return."
             },
             {
               "Title": "Must-See Attractions",
@@ -690,18 +690,18 @@
         },
         {
           "id": "capital-reef",
-          "title": "Capital Reef National Park",
+          "title": "Capitol Reef National Park",
           "state": "Utah",
           "region": "Western US",
-          "latitude": 38.7331,
-          "longitude": -109.5925,
+          "latitude": 38.2,
+          "longitude": -111.17,
           "visited": true,
           "map-x": -111.5,
           "map-y": 38,
-          "description": "Capital Reef National Park is known for its colorful canyons, ridges, and monoliths.",
+          "description": "Capitol Reef National Park is known for its colorful canyons, ridges, and monoliths.",
           "content": [
             {
-              "Title": "What's Special about Capital Reef National Park?",
+              "Title": "What's Special about Capitol Reef National Park?",
               "Description": "• The Waterpocket Fold — a nearly 100-mile wrinkle in the Earth's crust that took 65 million years to form. Worth the drive.\n• Colorful canyons, towering monoliths, and dramatic cliffs that somehow still feel undiscovered.\n• Ancient Fremont petroglyphs etched into canyon walls — early humans had good taste in real estate.\n• A historic pioneer orchard in Fruita where you can literally pick fruit in season. Yes, really.\n• One of the least-visited parks in Utah's 'Mighty 5' — your secret advantage."
             },
             {
@@ -1061,7 +1061,7 @@
             },
             {
               "Title": "Must-See Attractions",
-              "Description": "• 🌸 Paradise — the meadow area that inspired its name. Wildflowers, mountain views, and trails in every direction.\n• 🌄 Sunrise — the highest point accessible by car in the park. Views of Rainier and the Cascades that rival anything.\n• 🌲 Grove of the Patriarchs — ancient Douglas firs and western red cedars up to 1,000 years old. Walk among giants.\n• 🏔️ Reflection Lakes — a mirror image of Rainier on calm mornings. One of the most iconic shots in the Pacific Northwest.\n• 💦 Comet Falls — a dramatic 320-ft waterfall that most visitors miss. Find it. Go.\n• 🧊 Nisqually Glacier Overlook — a front-row seat to a retreating glacier. Beautiful and sobering."
+              "Description": "• 🌸 Paradise — the meadow area that inspired its name. Wildflowers, mountain views, and trails in every direction.\n• 🌄 Sunrise — the highest point accessible by car in the park. Views of Rainier and the Cascades that rival anything.\n• 🌲 Grove of the Patriarchs — closed since the November 2021 flood took out its bridge. Work on the replacement is due to start in summer 2027.\n• 🏔️ Reflection Lakes — a mirror image of Rainier on calm mornings. One of the most iconic shots in the Pacific Northwest.\n• 💦 Comet Falls — a dramatic 320-ft waterfall that most visitors miss. Find it. Go.\n• 🧊 Nisqually Glacier Overlook — a front-row seat to a retreating glacier. Beautiful and sobering."
             },
             {
               "Title": "Photography Tips",
@@ -1069,7 +1069,7 @@
             },
             {
               "Title": "Hiking Trails",
-              "Description": "• 🏔️ Skyline Trail (5.5 mi loop, moderate) — circumnavigates the Paradise area with continuous mountain views. Do this one.\n• 🌿 Grove of the Patriarchs Trail (1.5 mi, easy) — flat walk to ancient trees. Bring a wide-angle lens.\n• 🔁 Naches Peak Loop (3.2 mi, easy/moderate) — wildflowers, lake reflections, and views of Rainier. Summer perfection.\n• 💦 Comet Falls Trail (3.8 mi, moderate) — a steady climb to a massive waterfall that far fewer people visit than it deserves.\n• 🌍 Wonderland Trail (93 mi, epic) — a multi-day circumnavigation of the entire mountain. The ultimate PNW adventure."
+              "Description": "• 🏔️ Skyline Trail (5.5 mi loop, moderate) — circumnavigates the Paradise area with continuous mountain views. Do this one.\n• 🌿 Grove of the Patriarchs Trail — closed until its bridge is replaced. Check nps.gov for the reopening date.\n• 🔁 Naches Peak Loop (3.2 mi, easy/moderate) — wildflowers, lake reflections, and views of Rainier. Summer perfection.\n• 💦 Comet Falls Trail (3.8 mi, moderate) — a steady climb to a massive waterfall that far fewer people visit than it deserves.\n• 🌍 Wonderland Trail (93 mi, epic) — a multi-day circumnavigation of the entire mountain. The ultimate PNW adventure."
             },
             {
               "Title": "Activities and Experiences",
@@ -1304,7 +1304,7 @@
         },
         {
           "id": "smokey-mountains",
-          "title": "Great Smokey Mountains National Park",
+          "title": "Great Smoky Mountains National Park",
           "state": "Tennessee/North Carolina",
           "region": "Eastern US",
           "latitude": 35.6118,
@@ -1312,27 +1312,27 @@
           "visited": true,
           "map-x": -81.4895,
           "map-y": 34.8118,
-          "description": "Great Smokey Mountains National Park is known for its mist-covered mountains, diverse wildlife, and scenic beauty.",
+          "description": "Great Smoky Mountains National Park is known for its mist-covered mountains, diverse wildlife, and scenic beauty.",
           "content": [
             {
-              "Title": "What's Special about Great Smokey Mountains National Park?",
+              "Title": "What's Special about Great Smoky Mountains National Park?",
               "Description": "• The most visited national park in the US — and unlike most popular things, it fully deserves the attention.\n• Over 1,500 species of flowering plants — more floral diversity than anywhere else in North America north of Mexico.\n• Black bears, white-tailed deer, wild turkey, and elk all call this park home. Wildlife sightings are genuinely common.\n• The famous blue haze that gives the Smokies their name comes from natural isoprene released by the trees. The mountains literally breathe.\n• Straddles two states and preserves some of the oldest mountains on Earth — the Appalachians predate the Atlantic Ocean."
             },
             {
               "Title": "Insider Information",
-              "Description": "• 🌸 Spring (Apr–Jun) is extraordinary — wildflowers peak in April, synchronous fireflies appear in late May/early June.\n• 🍂 Fall (Sep–Nov) brings some of the best foliage in the Eastern US. October is peak color and peak crowd simultaneously.\n• 🌞 Summer weekends are packed — arrive before 9am or prepare for gridlock on Cades Cove Loop.\n• ❄️ Winter offers snowy mountain scenery and near-solitude — dramatically underrated.\n• 💡 No entrance fee — one of the few major national parks that's entirely free. Bring snacks and pay it forward."
+              "Description": "• 🌸 Spring (Apr–Jun) is extraordinary — wildflowers peak in April, synchronous fireflies appear in late May/early June.\n• 🍂 Fall (Sep–Nov) brings some of the best foliage in the Eastern US. October is peak color and peak crowd simultaneously.\n• 🌞 Summer weekends are packed — arrive before 9am or prepare for gridlock on Cades Cove Loop.\n• ❄️ Winter offers snowy mountain scenery and near-solitude — dramatically underrated.\n• 💡 No entrance fee, but you need a paid parking tag to park for longer than 15 minutes."
             },
             {
               "Title": "Must-See Attractions",
-              "Description": "• 🌀 Clingmans Dome — the highest point in the park (6,643 ft) with a futuristic observation tower and views into multiple states.\n• 🦌 Cades Cove — an 11-mile scenic loop through a historic valley with some of the best wildlife viewing in the park.\n• 💦 Laurel Falls — the most visited waterfall in the park. Paved, accessible, and genuinely beautiful.\n• 🌿 Roaring Fork Motor Nature Trail — a one-way drive through old-growth forest past historic cabins and cascading streams.\n• 🥾 Alum Cave Trail — leads to bluffs, arch-shaped overhangs, and, eventually, the summit of Mount LeConte.\n• 🌲 Appalachian Trail — runs 71 miles through the park along the Tennessee-North Carolina border."
+              "Description": "• 🌀 Kuwohi (formerly Clingmans Dome) — the highest point in the park (6,643 ft) with a futuristic observation tower and views into multiple states.\n• 🦌 Cades Cove — an 11-mile scenic loop through a historic valley with some of the best wildlife viewing in the park.\n• 💦 Laurel Falls — the most visited waterfall in the park. Paved, accessible, and genuinely beautiful.\n• 🌿 Roaring Fork Motor Nature Trail — a one-way drive through old-growth forest past historic cabins and cascading streams.\n• 🥾 Alum Cave Trail — leads to bluffs, arch-shaped overhangs, and, eventually, the summit of Mount LeConte.\n• 🌲 Appalachian Trail — runs 71 miles through the park along the Tennessee-North Carolina border."
             },
             {
               "Title": "Photography Tips",
-              "Description": "• 🌫️ The misty valleys at dawn are the signature Smokies shot — fog rolls through the valleys just after sunrise. Worth the early wake-up.\n• 🍂 Fall foliage from mid-October at lower elevations creates rich color across entire mountain ridgelines.\n• 🦌 Cades Cove at dusk for wildlife — deer, bears, and turkeys are active and approachable (from a respectful distance).\n• 💦 Long exposure waterfall shots on Roaring Fork Motor Nature Trail with a tripod and ND filter.\n• 🌅 Clingmans Dome above the cloud layer at sunrise — when the clouds sit below the summit, it's an ethereal, rare shot."
+              "Description": "• 🌫️ The misty valleys at dawn are the signature Smokies shot — fog rolls through the valleys just after sunrise. Worth the early wake-up.\n• 🍂 Fall foliage from mid-October at lower elevations creates rich color across entire mountain ridgelines.\n• 🦌 Cades Cove at dusk for wildlife — deer, bears, and turkeys are active and approachable (from a respectful distance).\n• 💦 Long exposure waterfall shots on Roaring Fork Motor Nature Trail with a tripod and ND filter.\n• 🌅 Kuwohi above the cloud layer at sunrise — when the clouds sit below the summit, it's an ethereal, rare shot."
             },
             {
               "Title": "Hiking Trails",
-              "Description": "• 💦 Laurel Falls Trail (2.6 mi, easy/moderate) — paved and popular, but the falls genuinely earn it.\n• 🪨 Alum Cave Trail (4.4 mi to bluffs, moderate) — one of the best hikes in the park, with geological drama throughout.\n• 🔝 Clingmans Dome Trail (1 mi, strenuous) — steep but short. The views from the top are worth the burning legs.\n• 🌿 Ramsey Cascades Trail (8 mi, strenuous) — the tallest waterfall in the park. Remote and spectacular.\n• 🐻 Keep safe distances from wildlife on all trails. Black bears here are frequent and food-motivated."
+              "Description": "• 💦 Laurel Falls Trail (2.6 mi, easy/moderate) — paved and popular, but the falls genuinely earn it.\n• 🪨 Alum Cave Trail (4.4 mi to bluffs, moderate) — one of the best hikes in the park, with geological drama throughout.\n• 🔝 Kuwohi Trail (1 mi, strenuous) — steep but short. The views from the top are worth the burning legs.\n• 🌿 Ramsey Cascades Trail (8 mi, strenuous) — the tallest waterfall in the park. Remote and spectacular.\n• 🐻 Keep safe distances from wildlife on all trails. Black bears here are frequent and food-motivated."
             },
             {
               "Title": "Activities and Experiences",
@@ -1391,7 +1391,7 @@
             },
             {
               "Title": "Insider Information",
-              "Description": "• 🎫 Timed entry reservations are required in peak season (May–Oct) — book the moment they release. This is not optional.\n• 🌸 Late Spring (May–Jun) is the golden window — waterfalls at maximum flow, meadows green, temps comfortable.\n• 🍂 Fall (Sep–Oct) is beautiful and significantly less crowded than summer — highly recommended.\n• ❄️ Winter Yosemite Valley is stunning and uncrowded — Tunnel View with snow is one of the great US landscape shots.\n• 🚌 Use the free valley shuttle. Driving in the valley is slow, parking is scarce, and the shuttle stops everywhere."
+              "Description": "• 🎫 Entry reservations were dropped for 2026, but rules here change often. Check nps.gov before you plan around it.\n• 🌸 Late Spring (May–Jun) is the golden window — waterfalls at maximum flow, meadows green, temps comfortable.\n• 🍂 Fall (Sep–Oct) is beautiful and significantly less crowded than summer — highly recommended.\n• ❄️ Winter Yosemite Valley is stunning and uncrowded — Tunnel View with snow is one of the great US landscape shots.\n• 🚌 Use the free valley shuttle. Driving in the valley is slow, parking is scarce, and the shuttle stops everywhere."
             },
             {
               "Title": "Must-See Attractions",

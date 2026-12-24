@@ -1,3 +1,5 @@
+> Describes version 1, before the December 2026 redesign. See README.md for the current site.
+
 # Photofy.me - Feature List
 
 ## Summary
