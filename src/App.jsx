@@ -2,13 +2,14 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router-dom';
 import Consent from './components/Consent';
 import About from './pages/About';
+import AllPhotos from './pages/AllPhotos';
 import Book from './pages/Book';
 import Collections from './pages/Collections';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import Parks from './pages/Parks';
 import PhotoSet from './pages/PhotoSet';
-import { albums, parks, PARKS_PATH, redirects } from './lib/catalog';
+import { albums, nearestParks, parks, PARKS_PATH, redirects, series } from './lib/catalog';
 import { pageView, startAnalytics } from './lib/analytics';
 import { applyMeta, metaFor } from './lib/meta';
 
@@ -24,18 +25,24 @@ function AdminRoute() {
 function Album() {
   const { slug } = useParams();
   const index = albums.findIndex((a) => a.slug === slug);
-  return index < 0 ? <NotFound /> : <PhotoSet key={slug} set={albums[index]} next={albums[(index + 1) % albums.length]} />;
+  return index < 0 ? <NotFound /> : <PhotoSet key={slug} set={albums[index]} next={[albums[(index + 1) % albums.length]]} />;
 }
 
 function Park() {
   const { slug } = useParams();
   const index = parks.findIndex((p) => p.slug === slug);
-  return index < 0 ? <NotFound /> : <PhotoSet key={slug} set={parks[index]} next={parks[(index + 1) % parks.length]} />;
+  return index < 0 ? <NotFound /> : <PhotoSet key={slug} set={parks[index]} next={nearestParks(parks[index])} />;
+}
+
+function Series() {
+  const { slug } = useParams();
+  const index = series.findIndex((s) => s.slug === slug);
+  return index < 0 ? <NotFound /> : <PhotoSet key={slug} set={series[index]} next={[series[(index + 1) % series.length]]} />;
 }
 
 // The wall a path belongs to. Opening a photo doesn't change it.
 const wallOf = (path) => {
-  const set = [...albums, ...parks].find((s) => path === s.path || path.startsWith(`${s.path}/`));
+  const set = [...albums, ...parks, ...series].find((s) => path === s.path || path.startsWith(`${s.path}/`));
   return set ? set.path : path;
 };
 
@@ -71,6 +78,8 @@ export default function App() {
         <Route path="/albums" element={<Collections />} />
         {redirects.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
         <Route path="/albums/:slug/:photoId?" element={<Album />} />
+        <Route path="/photos" element={<AllPhotos />} />
+        <Route path="/series/:slug/:photoId?" element={<Series />} />
         <Route path={PARKS_PATH} element={<Parks />} />
         <Route path={`${PARKS_PATH}/:slug/:photoId?`} element={<Park />} />
         <Route path="/book" element={<Book />} />

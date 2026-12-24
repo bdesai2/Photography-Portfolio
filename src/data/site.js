@@ -1,4 +1,4 @@
-// Everything about the site that isn't a photo: wall colours, packages, wording.
+// Everything about the site that isn't a photo: packages, wording, homepage choices.
 
 export const SITE_URL = 'https://photofy.me';
 export const SITE_NAME = 'Photofy Me';
@@ -18,50 +18,58 @@ export const CLAIMS = {
   prepGuide: false,
 };
 
-const DARK_INK = '#15181A';
-const LIGHT_INK = '#F6F4EF';
+export const DARK_INK = '#15181A';
+export const LIGHT_INK = '#F6F4EF';
 
 export const PLASTER = { wall: '#F3F4F2', ink: DARK_INK };
 
-// One wall colour per collection, keyed by album id in images.json. A new album
-// gets PLASTER until it has a colour here. `hang` picks the photos shown on the
-// index pages, by Cloudinary id; leave it out to use the first three.
+// Keyed by album id in images.json. `wall` is only a fallback: pages take their
+// colour from the photo on show. `intro` must stay true when photos are added.
+// `hang` picks the photos for the index pages; leave it out to use the first few.
 export const ROOMS = {
-  1: { wall: '#4A1F2B', ink: LIGHT_INK, book: 'portrait', hang: ['DSC00427_plfbiu', 'DSC01339_dydo55', 'DSC03644_ywquur', 'DSC00986_pxygpb'] },
-  2: { wall: '#C4D3CE', ink: DARK_INK, hang: ['DSC04653_h6m2ep', 'mmxvwhbnzztgzbta0msg', 'DSC07910_npz5i6'] },
-  3: { wall: '#A9BAC9', ink: DARK_INK, hang: ['DSC08828_ogpu0h', 'DSC09774_ek1yje', 'zebra_mutwyz', 'DSC06175_fzpgbi'] },
-  4: { wall: '#1C5A66', ink: LIGHT_INK, hang: ['DSC02279_ufjlot', 'DSC08751_ygd9gi', 'DSC01763_yjagwj'] },
-  5: { wall: '#7C1518', ink: LIGHT_INK, book: 'event', hang: ['DSC01947_ggxv1g', 'DSC02434_kkywwc', 'DSC00176_av6ns9'] },
-  6: { wall: '#F0B9A6', ink: DARK_INK, hang: ['DSC01307_hel2hg', 'DSC07252_bjj5li', 'DSC08502_zx8x4r'] },
-  7: { wall: '#E2B45A', ink: DARK_INK, hang: ['20201122_163951_wx6qma', 'DSC08526_sbltzt', 'rvE6a9RDSyCprNV5Ij18Tw_yvnpj2'] },
-  8: { wall: '#101B33', ink: LIGHT_INK, hang: ['DSC02450_qirwbq', 'DSC01879_zohkne', 'DSC03140_tmjp4k'] },
+  1: { wall: '#4A1F2B', intro: 'Musicians, dogs, and whoever turned up on Halloween.', book: 'portrait', hang: ['DSC00427_plfbiu', 'DSC01339_dydo55', 'DSC00986_pxygpb', 'DSC03644_ywquur'] },
+  2: { wall: '#C4D3CE', intro: 'Waterfalls, canyons, lakes, and one castle.', hang: ['DSC04653_h6m2ep', 'mmxvwhbnzztgzbta0msg', 'DSC07910_npz5i6'] },
+  3: { wall: '#A9BAC9', intro: 'Some of them noticed the camera. None of them minded.', hang: ['DSC09774_ek1yje', 'zebra_mutwyz', 'DSC08828_ogpu0h'] },
+  4: { wall: '#1C5A66', intro: 'Dallas, San Francisco, Venice, and a carousel that would not hold still.', hang: ['DSC02279_ufjlot', 'DSC08751_ygd9gi', 'DSC01763_yjagwj'] },
+  5: { wall: '#7C1518', intro: 'An orchestra, from the seats and from the side of the stage.', book: 'event', hang: ['DSC02434_kkywwc', 'DSC01947_ggxv1g', 'DSC00176_av6ns9', 'DSC07091_vj4yej'] },
+  6: { wall: '#F0B9A6', intro: 'Birds landing, birds waiting, and birds with opinions.', hang: ['DSC01307_hel2hg', 'DSC07252_bjj5li', 'DSC08502_zx8x4r', 'DSC07090_qzvu66'] },
+  7: { wall: '#E2B45A', intro: 'Mostly pastry and wine, at various stages.', hang: ['20201122_163951_wx6qma', 'DSC08526_sbltzt', 'rvE6a9RDSyCprNV5Ij18Tw_yvnpj2'] },
+  8: { wall: '#101B33', intro: 'Traffic, tents, and things a very long way off.', hang: ['DSC02450_qirwbq', 'DSC01879_zohkne', 'DSC03140_tmjp4k', 'DSC02428_gm24mq'] },
 };
 
 export const PARKS_ROOM = { wall: '#23402F', ink: LIGHT_INK };
 
-// Homepage photos. The wall repaints to suit whichever one is showing.
-export const HERO = [
-  {
-    id: '_MG_3909_ok9zne', wall: '#123F49', ink: LIGHT_INK,
+// The photo the site opens with. The words sit on its still water, so another
+// photo needs an equally empty lower half.
+export const HERO = { id: 'DSC08828_ogpu0h', wall: '#B9D3EA', ink: DARK_INK };
+
+// Homepage photos that are only in images.json's heroImages list.
+export const HERO_CAPTIONS = {
+  _MG_3909_ok9zne: {
     title: 'Pier Nap',
-    description: 'Midday sun, zero ambition. Two sea lions commit fully to doing nothing.',
+    description: 'Two sea lions commit fully to doing nothing.',
     alt: 'Two sea lions asleep on a harbor dock, one resting its head on the other.',
     place: 'Cabo San Lucas, Mexico',
   },
-  { id: 'DSC08828_ogpu0h', wall: '#B4C2DA', ink: DARK_INK },
-  { id: 'DSC07252_bjj5li', wall: '#1B3A2D', ink: LIGHT_INK },
-  { id: 'DSC00427_plfbiu', wall: '#CFCDC8', ink: DARK_INK },
-  {
-    id: 'hero2_fdwqph', wall: '#EFA878', ink: DARK_INK,
-    title: 'Tide Going Out',
-    description: 'Orange sky, slow water. The rocks get the best seats.',
-    alt: 'Waves washing over a sandy beach with dark rocks under an orange sunset sky.',
-  },
-  { id: 'DSC04653_h6m2ep', wall: '#24505F', ink: LIGHT_INK },
-];
+};
 
-// Collections given a room on the homepage, in order. The rest are linked by name.
-export const HOME_ROOMS = [3, 1, 8];
+// Covers for the parks page, where the one in images.json is a road sign or hides the park.
+export const PARK_COVERS = {
+  'capital-reef': 'DSC05736_nwcayz', 'death-valley': 'DSC01074_rvatoe', 'mt-rainier': 'DSC09796_vtzhjq',
+  everglades: 'DSC08880_1_ndcplx', zion: 'DSC07090_uhhfss',
+};
+
+// Every national park in the states he has photographed, so the site can say
+// which states are finished. Names match parks-map.json.
+export const STATE_PARKS = {
+  Utah: ['Arches', 'Bryce Canyon', 'Canyonlands', 'Capitol Reef', 'Zion'],
+  Washington: ['Mount Rainier', 'North Cascades', 'Olympic'],
+  'Tennessee and North Carolina': ['Great Smoky Mountains'],
+  Florida: ['Biscayne', 'Dry Tortugas', 'Everglades'],
+  Texas: ['Big Bend', 'Guadalupe Mountains'],
+  California: ['Channel Islands', 'Death Valley', 'Joshua Tree', 'Kings Canyon', 'Lassen Volcanic', 'Pinnacles', 'Redwood', 'Sequoia', 'Yosemite'],
+  Arizona: ['Grand Canyon', 'Petrified Forest', 'Saguaro'],
+};
 
 export const PACKAGES = [
   {

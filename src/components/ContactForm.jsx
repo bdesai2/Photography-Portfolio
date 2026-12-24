@@ -18,8 +18,10 @@ export function validate({ name, email, message }) {
   return errors;
 }
 
-export default function ContactForm({ photoId }) {
-  const [values, setValues] = useState(EMPTY);
+const PARK = 'A park to shoot next';
+
+export default function ContactForm({ photoId, about }) {
+  const [values, setValues] = useState({ ...EMPTY, about: about === 'park' ? PARK : '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
   const [trap, setTrap] = useState('');
@@ -105,6 +107,7 @@ export default function ContactForm({ photoId }) {
           <option value="">Choose one, if it helps</option>
           {PACKAGES.map((p) => <option key={p.id}>{p.name}</option>)}
           <option>A photo</option>
+          <option>{PARK}</option>
           <option>Something else</option>
         </select>
       </div>

@@ -12,7 +12,8 @@ export function Header() {
       <Link to="/" className="brand">{SITE_NAME}</Link>
       <nav aria-label="Main">
         <NavLink to="/albums">Collections</NavLink>
-        <NavLink to={PARKS_PATH}>National parks</NavLink>
+        <NavLink to={PARKS_PATH}><span className="wide">National parks</span><span className="narrow">Parks</span></NavLink>
+        <NavLink to="/photos">All photos</NavLink>
         <NavLink to="/about">About</NavLink>
       </nav>
       <Link to="/book" className="button">Book a session</Link>
@@ -23,7 +24,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="footer">
-      <p>Wylie, Texas. Working across Dallas-Fort Worth.</p>
+      <p>Wylie, Texas. Working across Dallas-Fort Worth. <Link to="/book">Book a session</Link></p>
       <ul>
         <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
         <li><a href={INSTAGRAM} onClick={() => track('social_click', { network: 'Instagram' })}>Instagram</a></li>

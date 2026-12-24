@@ -1,6 +1,6 @@
 // Cloudinary resizes and re-encodes from the address alone, so a phone never
 // downloads the multi-megabyte original.
-const WIDTHS = [400, 640, 960, 1280, 1600, 2048];
+const WIDTHS = [400, 800, 1280, 2048];
 
 const transform = (url, steps) => url.replace('/image/upload/', `/image/upload/${steps}/`);
 

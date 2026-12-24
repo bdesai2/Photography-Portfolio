@@ -29,5 +29,5 @@ export default function BookButton({ pkg }) {
       window.location.href = url; // widget blocked or offline: use Calendly's own page
     }
   };
-  return <a className="button" href={url} onClick={onClick}>Pick a time<span className="sr-only"> for {pkg.name}</span></a>;
+  return <a className="button" href={url} onClick={onClick}>Book a consultation<span className="sr-only"> for {pkg.name}</span></a>;
 }

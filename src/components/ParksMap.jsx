@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import map from '../data/parks-map.json';
 import { parks } from '../lib/catalog';
+import { sized } from '../lib/cloudinary';
 
 const visited = new Map(parks.map((p) => [p.name, p]));
 
@@ -14,6 +15,9 @@ export default function ParksMap({ active, onActive }) {
   const name = hovered || active;
   const spot = name && map.parks.find((p) => p.name === name);
   const right = spot && spot.x > map.width - 260;
+  const seen = spot && visited.get(spot.name);
+  // The preview sits on whichever side of the dot has room for it.
+  const left = seen && spot.x > map.width / 2;
   return (
     <svg className="parks-map" viewBox={`0 0 ${map.width} ${map.height}`} aria-hidden="true">
       <path className="map-land" d={map.nation} />
@@ -27,9 +31,13 @@ export default function ParksMap({ active, onActive }) {
           <circle cx={p.x} cy={p.y} r="6.5" />
         </g>
       ))}
-      {spot && (
+      {seen && (
+        <image className="map-photo" href={sized(seen.cover.url, 400)} width="210" height="140" preserveAspectRatio="xMidYMid slice" x={spot.x + (left ? -230 : 20)} y={Math.min(Math.max(spot.y - 70, 0), map.height - 175)} />
+      )}
+      {seen && <text className="map-name" x={spot.x + (left ? -230 : 20)} y={Math.min(Math.max(spot.y - 70, 0), map.height - 175) + 164}>{spot.name}</text>}
+      {spot && !seen && (
         <text className="map-name" x={spot.x + (right ? -14 : 14)} y={spot.y + 6} textAnchor={right ? 'end' : 'start'}>
-          {spot.name}{visited.has(spot.name) ? '' : ', not yet'}
+          {spot.name}, not yet
         </text>
       )}
     </svg>

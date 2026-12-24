@@ -2,11 +2,12 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { Link, useLocation } from 'react-router-dom';
 import Photo from './Photo';
 import { paint } from './Wall';
-import { slugify } from '../lib/catalog';
+import { emphasis, tipFor } from './ParkGuide';
+import { PACKAGES, SITE_URL } from '../data/site';
+import { related, seriesWith, slugify } from '../lib/catalog';
 import { sized, webCopy } from '../lib/cloudinary';
 import { thumb, usePhotoNavigate } from '../lib/transition';
 import { track } from '../lib/analytics';
-import { SITE_URL } from '../data/site';
 
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" /></svg>;
 
@@ -36,7 +37,7 @@ export default function Viewer({ set, photo }) {
   }, []);
 
   const latest = useRef(photo.id);
-  useEffect(() => { latest.current = photo.id; setNote(''); }, [photo.id]);
+  useEffect(() => { latest.current = photo.id; setNote(''); dialog.current?.scrollTo(0, 0); }, [photo.id]);
   useEffect(() => () => { thumb(latest.current)?.closest('a')?.focus({ preventScroll: true }); }, []);
 
   useEffect(() => {
@@ -64,10 +65,10 @@ export default function Viewer({ set, photo }) {
   };
 
   const share = async () => {
-    const url = `${SITE_URL}${pathTo(photo)}`;
+    const url = `${SITE_URL}${photo.path}`;
     track('share', { item_id: photo.id });
     try {
-      if (navigator.share) { await navigator.share({ title: photo.title || set.title, url }); return; }
+      if (navigator.share) { await navigator.share({ title: photo.title || photo.home.title, url }); return; }
       await navigator.clipboard.writeText(url);
       setNote('Link copied.');
     } catch (err) {
@@ -80,11 +81,21 @@ export default function Viewer({ set, photo }) {
     e.preventDefault();
     show(p);
   };
-  const where = set.park ? `${set.title}, ${set.state}` : set.title;
+  const { home } = photo;
+  const others = seriesWith(photo).filter((s) => s !== set);
+  const tip = tipFor(photo);
+  const pkg = PACKAGES.find((p) => p.id === home.book);
+  const more = related(photo, set);
+  // A photo from another set: a normal page change, so Back returns here.
+  const leave = (p) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    go(p.path, { state: { fromPhoto: true } });
+  };
 
   return (
     <dialog
-      open ref={dialog} tabIndex={-1} className={`wall viewer ${bare ? 'is-bare' : ''}`} style={paint(set.room)}
+      open ref={dialog} tabIndex={-1} className={`wall viewer ${bare ? 'is-bare' : ''}`} style={paint(photo.room)}
       aria-label={photo.title || `${set.title}, photo ${index + 1}`}
       onCancel={(e) => { e.preventDefault(); if (bare) setBare(false); else close(); }}
       onKeyDown={onKeyDown}
@@ -104,23 +115,46 @@ export default function Viewer({ set, photo }) {
         </button>
       </div>
 
-      <div className="viewer-label">
-        {photo.title ? <h2>{photo.title}</h2> : <h2>{set.park ? set.name : set.title}</h2>}
-        {photo.description && <p>{photo.description}</p>}
-        {!photo.title && photo.alt && <p>{photo.alt}</p>}
-        <p className="soft">{where}</p>
-        <ul className="viewer-actions">
-          <li><Link to={`/about?photo=${photo.id}#contact`}>Ask about this photo</Link></li>
-          <li><button type="button" onClick={share}>Share</button></li>
-          <li><a href={webCopy(photo.url, `photofy-me-${slugify(photo.title || `${set.title} ${index + 1}`)}`)} onClick={() => track('file_download', { item_id: photo.id })}>Download web-size copy</a></li>
-        </ul>
-        <p className="note" role="status">{note}</p>
-      </div>
-
       <nav className="viewer-steps" aria-label="Photos">
         <Link to={pathTo(previous)} replace onClick={step(previous)} aria-label="Previous photo"><Icon d="M15 5l-7 7 7 7" /></Link>
         <Link to={pathTo(next)} replace onClick={step(next)} aria-label="Next photo"><Icon d="M9 5l7 7-7 7" /></Link>
       </nav>
+
+      <div className="viewer-label">
+        <h2>{photo.title || home.title}</h2>
+        {(photo.description || photo.alt) && <p>{photo.description || photo.alt}</p>}
+        {tip && <p className="tip"><strong>From the park guide</strong> {emphasis(tip)}</p>}
+        <dl className="viewer-facts">
+          <dt>{home.park ? 'Park' : 'Collection'}</dt>
+          <dd><Link to={home.path}>{home.title}</Link>{home.park && `, ${home.state}`}</dd>
+          {others.length > 0 && (
+            <>
+              <dt>Series</dt>
+              <dd>{others.map((s, i) => <React.Fragment key={s.slug}>{i > 0 && ', '}<Link to={s.path}>{s.title}</Link></React.Fragment>)}</dd>
+            </>
+          )}
+        </dl>
+        <ul className="viewer-actions">
+          <li><button type="button" onClick={share}>Share</button></li>
+          <li><a href={webCopy(photo.url, `photofy-me-${slugify(photo.title || `${home.title} ${index + 1}`)}`)} onClick={() => track('file_download', { item_id: photo.id })}>Download web-size copy</a></li>
+          <li><Link to={`/about?photo=${photo.id}#contact`}>Ask about this photo</Link></li>
+          {pkg && <li><Link to={`/book#${pkg.id}`}>{pkg.id === 'event' ? 'Book event coverage' : 'Book a portrait'} from ${pkg.price}</Link></li>}
+        </ul>
+        <p className="note" role="status">{note}</p>
+        <section className="more" aria-labelledby="more-title">
+          <h3 id="more-title">Keep looking</h3>
+          <ul>
+            {more.map((p) => (
+              <li key={p.id}>
+                <Link to={p.path} onClick={leave(p)}>
+                  <Photo photo={{ ...p, alt: '' }} sizes="(max-width: 900px) 30vw, 8vw" />
+                  <span>{p.title || p.alt}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </dialog>
   );
 }
