@@ -31,7 +31,7 @@ export default function Home() {
           </div>
         </section>
 
-        <Pair pair={pairs.blackAndWhite} />
+        <Pair pair={pairs.sitters} />
 
         <section className="wall series-list" style={paint(PLASTER)} aria-labelledby="series-title">
           <div className="page-head">

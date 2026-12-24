@@ -1471,9 +1471,9 @@
  "DSC08916_bc5x6h": {
   "ratio": 1.5,
   "color": "#8f7965",
-  "alt": "Crocodile lying on a dock with its teeth showing.",
+  "alt": "Crocodile lying on a dock with its jaws wide open.",
   "title": "Dock Hog",
-  "description": "A crocodile with its mouth shut and its teeth out anyway.",
+  "description": "A crocodile holding its mouth open, in no hurry to close it.",
   "topics": [
    "animals"
   ],
@@ -1625,9 +1625,9 @@
  "DSC08880_1_ndcplx": {
   "ratio": 1.5,
   "color": "#b59c72",
-  "alt": "Crocodile in profile with its long jaw slightly open.",
+  "alt": "Crocodile in profile with its mouth closed and its teeth still showing.",
   "title": "Crocodile, in Profile",
-  "description": "Its good side. Both sides look like this.",
+  "description": "Mouth shut. The teeth are out anyway.",
   "topics": [
    "animals"
   ],
@@ -2276,7 +2276,7 @@
   "color": "#646323",
   "alt": "Road curving past orange trees and one tall pine.",
   "title": "One Pine Holds Out",
-  "description": "Everything else on this bend has turned orange.",
+  "description": "One tall pine on the bend, and a hillside that went orange without it.",
   "topics": [
    "roads"
   ],

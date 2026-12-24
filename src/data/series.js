@@ -42,9 +42,10 @@ export const SERIES = [
   },
 ];
 
-// Two photos side by side, and what they have in common.
+// Two photos side by side, and what they have in common. Never pair a person
+// with an animal for a joke.
 export const PAIRS = {
-  blackAndWhite: { photos: ['zebra_mutwyz', 'DSC00427_plfbiu'], line: 'Both black and white. Only one of them had a choice.' },
+  sitters: { photos: ['DSC07252_bjj5li', 'DSC09774_ek1yje'], line: 'Two portraits. Nobody was asked to smile.' },
   seaLions: { photos: ['DSC06175_fzpgbi', '_MG_3909_ok9zne'], line: 'Same animal, same kind of dock, very different mood.' },
   boats: { photos: ['DSC07910_npz5i6', 'DSC08751_ygd9gi'], line: 'Two places to keep a boat. One of them dressed for it.' },
   haze: { photos: ['DSC04536_n8nxo1', 'DSC04600_dz9wmf'], line: 'Grand Canyon and the Great Smokies, doing the same trick with haze.' },
