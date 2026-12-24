@@ -1,5 +1,5 @@
 // Writes title/description/tags/alt for one photo with Claude.
-// Shared by the admin function and scripts/tag-images.js.
+// Shared by the admin function and scripts/tag-images.cjs.
 const sdk = require('@anthropic-ai/sdk');
 
 const Anthropic = sdk.default || sdk;

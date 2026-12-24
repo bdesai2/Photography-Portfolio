@@ -1,215 +1,64 @@
-# Photofy Me Portfolio
-https://photofy.me/
+# Photofy Me
 
-A modern, responsive photography portfolio website built with React, showcasing stunning photo collections with smooth animations and an elegant dark theme.
+The photography site of Bhargav Desai: https://photofy.me
 
-## Features
+React, built with Vite. Every page is written to HTML at build time, so photos
+and text appear before any JavaScript runs. Hosted on Netlify; photos live in
+Cloudinary.
 
-### 🎨 **Modern Design**
+## Run it
 
-- Sleek dark theme with neutral color palette
-- Responsive design that works on all devices
-- Smooth animations and transitions
-- Professional typography with custom fonts
-
-### 📸 **Photo Gallery**
-
-- Organized photo collections (Portraits, Landscapes, Urban, Wildlife, Architecture, Street)
-- Interactive album browsing
-- Full-screen image modal with navigation
-- Lazy loading for optimal performance
-- Hover effects and smooth scaling animations
-
-### 🖥️ **User Experience**
-
-- Fixed navigation header with mobile menu
-- Hero slider with auto-play functionality
-- Featured collections on homepage
-- Contact form with validation
-- Social media integration
-
-### ⚡ **Performance**
-
-- Optimized images with lazy loading
-- Intersection Observer for efficient rendering
-- Minimal bundle size with React
-- Fast loading times
-
-### 🛠️ **Technical Features**
-
-- Built with React 19
-- Styled with Tailwind CSS v4
-- Lucide React icons
-- Mobile-first responsive design
-- Clean component architecture
-
-## Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/bdesai2/AI_Photo-Gallery.git
-   cd AI_Photo-Gallery
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm start
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Usage
-
-- **Home**: View the hero slider and featured photo collections
-- **Gallery**: Browse all photo albums
-- **Album View**: Click on any album to view individual photos
-- **Image Modal**: Click on photos to view them in full screen with navigation
-- **Contact**: Use the contact form to get in touch
-
-## Project Structure
+Needs Node 22.12 or newer.
 
 ```
-src/
-├── components/
-│   ├── Header.js          # Navigation component
-│   ├── HeroSlider.js      # Hero image slider
-│   ├── Gallery.js         # Album grid display
-│   ├── AlbumView.js       # Individual album view
-│   ├── ImageModal.js      # Full-screen image viewer
-│   ├── ContactForm.js     # Contact form component
-│   └── Footer.js          # Footer component
-├── data.js                # Photo album data
-├── App.js                 # Main application component
-├── index.js               # Application entry point
-└── index.css              # Global styles
-```
-
-## Technologies Used
-
-- **React** - Frontend framework
-- **Tailwind CSS** - Utility-first CSS framework
-- **Lucide React** - Icon library
-- **Unsplash** - Stock photography API (for demo images)
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Commit your changes: `git commit -am 'Add new feature'`
-4. Push to the branch: `git push origin feature-name`
-# AI Photo Gallery (Lens & Light)
-
-React photo gallery demo and portfolio site composed of small, focused components.
-
-**This README was updated to reflect recent feature work and a patch-level version bump.**
-
-**Project Version:** 1.1.0
-**Last updated:** 2026-03-07
-
-## Project overview
-
-- `src/App.js` — app composition, top-level state and handlers
-- `src/components/` — presentational components: `Header`, `HeroCarousel`, `AlbumsGrid`, `AlbumPage`, `GalleryModal`, `ContactForm`, etc.
-- `src/data/images.json` — central JSON for hero and album images (imported at build time)
-
-## Key Features
-
-- Responsive, mobile-first photo gallery with hero carousel and album grid
-- Full-screen image modal viewer with keyboard navigation
-- Lazy loading and Intersection Observer optimizations for performance
-- Contact form (client-side demo) and Book Session CTAs
-- Download tracking for images (localStorage + optional analytics)
-
-## Recent Changes (since v1.0.0)
-
-### Version 1.1.0 (2026-03-07)
-
-- Added download tracking (`DownloadTracker`) and `DownloadButton` used in album thumbnails and modal
-- Centralized action button styles with `.action-btn` utilities in `src/index.css` for consistent theming
-- Added Book Session CTAs and a client-side `ContactLink` helper to reliably scroll to the contact form (`#contact-me`)
-- Improved album readability: descriptions that contain bullet markers (`•`) are rendered as lists, and verbose `album.content` is grouped into a collapsed "Park Details" section (collapsed by default)
-- Fixed Tailwind dynamic-class purge issues by replacing template string classes with a static `colorClasses` map where needed
-- Minor accessibility and UX improvements across the gallery and album pages
-
-### Version 1.0.0 (2026-01-24)
-
-- Initial full-feature release: gallery, albums, modal viewer, and contact form
-
-## Installation
-
-Open a PowerShell terminal and run:
-
-```powershell
-cd "C:\Projects\AI projects\AI tools\photofy.me"
 npm install
-npm start
+npm start          # development, http://localhost:5173
+npm run build      # finished site in build/
+npm run preview    # serves build/ the way Netlify does, http://localhost:4173
+npm test           # unit tests
+npm run test:e2e   # browser and accessibility tests; run a build first
 ```
 
-If you prefer `bun`:
+Copy `.env.example` to `.env` to make the contact form and analytics work locally.
 
-```powershell
-bun install
-bun dev
-```
+## Change things
 
-Then open `http://localhost:3000` in your browser.
+| To change | Edit |
+|---|---|
+| Photos and captions in the collections | The `/admin` page, or `src/data/images.json` |
+| National park photos and notes | `src/data/images.json` |
+| Prices, packages, FAQ, collection intros, the opening photo, park covers | `src/data/site.js` |
+| Series, and the homepage pairs | `src/data/series.js` |
+| Print shop, deposit or prep guide wording | `CLAIMS` in `src/data/site.js` |
 
-## Updating content
+A new photo or collection works without other changes. Pages take their colour
+from the photo on show; a photo with no `wall` in `photo-details.json` uses its
+collection's colour from `ROOMS`, or plain white. Give it a `wall` and a `tone`
+(any two hex colours from the photo) to place it properly on the All photos page.
 
-- To edit images and album metadata, update `src/data/images.json`. The file is imported at build time.
-- For runtime-updatable content, host the JSON remotely and fetch it on startup (add a small loader or hook in `src/lib/`).
+## How the photo data fits together
 
-## Development notes & next steps
+- `src/data/images.json` is what the admin page commits to. It always wins.
+- `src/data/photo-details.json` fills gaps: captions and descriptions for photos
+  that had none, and things the admin page doesn't store: proportions, colours,
+  `topics` (the All photos filters), `tip` (the park guide line about that photo),
+  `aside` (hung small under "Along the way") and `quiz` (can be used in "Which
+  park is this?"). Editing a caption in `/admin` replaces it.
 
-- The contact form currently uses a demo submission handler (local alert). Replace it with a real backend integration for production.
-- Consider animating the collapsible "Park Details" section and optionally persisting its open/closed state (URL, query param, or `localStorage`) for a smoother UX.
-- For production analytics, wire the download events to your GA4 or favorite analytics backend (the `DownloadTracker` supports optional analytics calls).
+## Where things are
 
-## Project structure (high level)
+- `src/pages/`, `src/components/`: the site
+- `src/lib/catalog.js`: turns the data into collections, parks and addresses,
+  lists redirects from the old site's addresses, and picks related photos
+- `src/lib/rows.js`: lays a set of photos out in rows without cropping
+- `src/lib/wall.js`: repaints the wall as you scroll
+- `src/lib/meta.js`: titles, descriptions, share images and structured data
+- `scripts/prerender.mjs`: writes the HTML pages, sitemap and redirects
+- `netlify/functions/admin.js`: the admin page's backend
 
-```
-src/
-├── components/
-│   ├── Header.js
-│   ├── HeroCarousel.js
-│   ├── AlbumsGrid.js
-│   ├── AlbumPage.js
-│   ├── GalleryModal.js
-│   ├── ContactForm.js
-│   └── DownloadTracker.js
-├── data/
-│   └── images.json
-├── index.css
-├── App.js
-└── index.js
-```
+## Netlify settings
 
-## Technologies
-
-- React
-- Tailwind CSS
-- Lucide React icons
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Commit your changes: `git commit -am "Add new feature"`
-4. Push to the branch: `git push origin feature-name`
-5. Open a pull request for review
-
-## License
-
-This project is licensed under the MIT License — see the `LICENSE` file for details.
-
----
-
-Author: Photofy Me
+Set these under Environment variables: `REACT_APP_EMAILJS_SERVICE_ID`,
+`REACT_APP_EMAILJS_TEMPLATE_ID`, `REACT_APP_EMAILJS_PUBLIC_KEY`,
+`REACT_APP_GA_MEASUREMENT_ID`, `ADMIN_PASSPHRASE`, `CLOUDINARY_API_KEY`,
+`CLOUDINARY_API_SECRET`, `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`.
