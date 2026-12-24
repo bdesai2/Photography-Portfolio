@@ -41,9 +41,10 @@ function shrink(file) {
   });
 }
 
-async function upload(passphrase, file) {
+// With a publicId the file replaces that photo in Cloudinary instead of becoming a new one.
+async function upload(passphrase, file, publicId) {
   const blob = await shrink(file);
-  const { uploadUrl, fields } = await call(passphrase, 'sign');
+  const { uploadUrl, fields } = await call(passphrase, 'sign', { publicId });
   const form = new FormData();
   Object.entries(fields).forEach(([key, value]) => form.append(key, value));
   form.append('file', blob, 'photo.jpg');
@@ -169,7 +170,7 @@ export default function Admin() {
           </div>
 
           {tab === 'manage' ? (
-            <ManagePhotos api={(action, payload) => call(passphrase, action, payload)} />
+            <ManagePhotos api={(action, payload) => call(passphrase, action, payload)} onUpload={(file, publicId) => upload(passphrase, file, publicId)} />
           ) : (
           <>
           <label>

@@ -43,13 +43,18 @@ async function authorize(given) {
   }
 }
 
-function signUpload() {
-  const timestamp = Math.floor(Date.now() / 1000);
-  const allowed_formats = 'jpg,png,webp';
-  const signature = sha('sha1', `allowed_formats=${allowed_formats}&timestamp=${timestamp}${env('CLOUDINARY_API_SECRET')}`).toString('hex');
+// With a publicId, the upload overwrites that photo and clears Cloudinary's cached copies.
+function signUpload(publicId) {
+  const params = { allowed_formats: 'jpg,png,webp', timestamp: Math.floor(Date.now() / 1000) };
+  if (publicId !== undefined) {
+    if (!/^[\w-]{1,100}$/.test(publicId)) throw new HttpError(400, 'Not a valid photo id');
+    Object.assign(params, { invalidate: 'true', overwrite: 'true', public_id: publicId });
+  }
+  // Cloudinary signs the parameters in alphabetical order, followed by the secret.
+  const toSign = Object.keys(params).sort().map((key) => `${key}=${params[key]}`).join('&');
   return {
     uploadUrl: `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-    fields: { api_key: env('CLOUDINARY_API_KEY'), timestamp, allowed_formats, signature },
+    fields: { api_key: env('CLOUDINARY_API_KEY'), ...params, signature: sha('sha1', toSign + env('CLOUDINARY_API_SECRET')).toString('hex') },
   };
 }
 
@@ -92,6 +97,10 @@ async function github(method, body) {
   return res.json();
 }
 
+// The collections, and the national park galleries, which are managed the same way.
+const galleriesOf = (data) => (data.projects || []).flatMap((project) => project.galleries || []);
+const view = (data) => ({ albums: data.albums, parks: galleriesOf(data) });
+
 async function readData() {
   const file = await github('GET');
   return { sha: file.sha, data: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')) };
@@ -103,7 +112,7 @@ async function save(change) {
   for (let attempt = 1; ; attempt += 1) {
     const { sha: fileSha, data } = await readData();
     const { message, result } = change(data);
-    if (!message) return { ...result, albums: data.albums };
+    if (!message) return { ...result, ...view(data) };
     try {
       await github('PUT', {
         message,
@@ -111,7 +120,7 @@ async function save(change) {
         sha: fileSha,
         branch: BRANCH,
       });
-      return { ...result, albums: data.albums };
+      return { ...result, ...view(data) };
     } catch (err) {
       if (err.status !== 409 || attempt >= 2) throw err; // 409: file changed under us
     }
@@ -119,7 +128,8 @@ async function save(change) {
 }
 
 function findAlbum(data, albumId) {
-  const album = data.albums.find((a) => String(a.id) === String(albumId));
+  const same = (a) => String(a.id) === String(albumId);
+  const album = data.albums.find(same) || galleriesOf(data).find(same);
   if (!album) throw new HttpError(400, 'Album not found');
   return album;
 }
@@ -190,6 +200,46 @@ const edit = (albumId, url, caption) => save((data) => {
   return { message: `Edit a caption in ${album.title}`, result: {} };
 });
 
+const publicId = (url) => url.split('/').pop().replace(/\.\w+$/, '');
+
+// A replacement is uploaded under the same Cloudinary id, so the photo keeps its
+// colours, series, pairs and page address. Every place that holds the old address,
+// in a collection, a park or the homepage, is pointed at the new one.
+const replace = (oldUrl, newUrl, dimensions) => {
+  checkUrl(oldUrl);
+  checkUrl(newUrl);
+  if (publicId(oldUrl) !== publicId(newUrl)) throw new HttpError(400, 'The new file must replace the same photo');
+  const oldVersion = Number(oldUrl.match(/\/v(\d+)\//)?.[1] || 0);
+  return save((data) => {
+    let found = 0;
+    const walk = (node) => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        node.forEach(walk);
+        return;
+      }
+      const isPhoto = node.url === oldUrl;
+      Object.entries(node).forEach(([key, value]) => {
+        if (value === oldUrl) {
+          node[key] = newUrl;
+          found += 1;
+        } else {
+          walk(value);
+        }
+      });
+      if (isPhoto) {
+        delete node.width;
+        delete node.height;
+        Object.assign(node, size(dimensions));
+        node.added = node.added || oldVersion; // keeps its place in "newest": the address carries the upload time
+      }
+    };
+    walk(data);
+    if (!found) throw new HttpError(409, 'That photo has changed. Reload and try again.');
+    return { message: `Replace the photo ${publicId(newUrl)}`, result: { found } };
+  });
+};
+
 const reply = (statusCode, body) => ({
   statusCode,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -210,19 +260,21 @@ exports.handler = async (event) => {
       case 'login':
         return reply(200, { ok: true });
       case 'sign':
-        return reply(200, signUpload());
+        return reply(200, signUpload(body.publicId));
       case 'caption':
         return reply(200, await captionImage(checkUrl(body.url)));
       case 'publish':
         return reply(200, await publish(body.albumId, body.images));
       case 'list':
-        return reply(200, { albums: (await readData()).data.albums });
+        return reply(200, view((await readData()).data));
       case 'delete':
         return reply(200, await remove(body.albumId, body.urls));
       case 'move':
         return reply(200, await move(body.albumId, body.toId, body.urls));
       case 'edit':
         return reply(200, await edit(body.albumId, body.url, body.caption));
+      case 'replace':
+        return reply(200, await replace(body.oldUrl, body.newUrl, { width: body.width, height: body.height }));
       case 'cover':
         return reply(200, await setCover(body.albumId, body.url));
       default:

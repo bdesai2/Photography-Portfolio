@@ -60,7 +60,8 @@ function toPhoto(image) {
     aside: Boolean(extra.aside), // signs, cars and drinks: hung small at the end of a park
     quiz: Boolean(extra.quiz),
     tip: extra.tip || null,
-    uploaded: Number(image.url.match(/\/v(\d+)\//)?.[1] || 0), // Cloudinary puts the upload time in the address
+    // Cloudinary puts the upload time in the address. A replaced photo keeps its first one in `added`.
+    uploaded: Number(image.added) || Number(image.url.match(/\/v(\d+)\//)?.[1] || 0),
   };
 }
 
