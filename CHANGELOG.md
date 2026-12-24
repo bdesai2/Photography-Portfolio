@@ -2,6 +2,18 @@
 
 All notable changes to this project.
 
+## [2.1.0] - 2026-12-24
+- The wall now takes its colour from the photo on show, not from the collection, and changes as you scroll.
+- The homepage opens on one full-width photo.
+- Added six series that cut across the collections, and pairs of photos.
+- Added an All photos page: sorted by colour or newest, with filters.
+- Every park photo now has a title and a caption; draft captions in the collections were rewritten.
+- Park pages lead with their best view, quote the guide beside the photo it describes, and link to the nearest parks.
+- The parks page shows progress by state, has a "Which park is this?" game and lists the parks still to go.
+- The photo viewer suggests what to look at next, and scrolls on phones.
+- The booking page shows work for each kind of session, the steps, and a contact form.
+- Fixed: sideways scrolling on the homepage in narrow windows.
+
 ## [2.0.0] - 2026-12-24
 - Redesigned the whole site: each collection has its own wall colour, and photos hang uncropped with wall labels.
 - Moved from Create React App to Vite. Every page is now prerendered to HTML.
